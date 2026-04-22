@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maître Amel Bensaci - Avocate au Barreau de Paris</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <i class="fas fa-balance-scale"></i>
+        <span>Maître Amel Bensaci</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#presentation">Présentation</a></li>
+        <li><a href="#honoraires">Honoraires</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#rdv">Rendez-vous</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Boutons Flottants -->
+  <div class="floating-buttons">
+    <a href="tel:+33600000000" id="sos-btn" class="floating-sos" title="Urgence Pénale - Appel immédiat">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>SOS</span>
+    </a>
+    <a href="https://wa.me/33600000000" id="whatsapp-btn" target="_blank" rel="noopener" class="floating-whatsapp" title="Discuter sur WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <button class="floating-rappel" onclick="document.getElementById('rappel-modal').style.display='flex'" title="Demander un rappel">
+      <i class="fas fa-phone-volume"></i>
+    </button>
+  </div>
+
+  <script>
+    const PHONE_CONFIG = {
+      display: '0600000000',
+      intl: '33600000000'
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const sosBtn = document.getElementById('sos-btn');
+      const whatsappBtn = document.getElementById('whatsapp-btn');
+
+      if (sosBtn) {
+        sosBtn.href = 'tel:+' + PHONE_CONFIG.intl;
+      }
+      if (whatsappBtn) {
+        whatsappBtn.href = 'https://wa.me/' + PHONE_CONFIG.intl;
+      }
+
+      const contactPhone = document.querySelector('.contact-item a[href^="tel:"]');
+      if (contactPhone) {
+        contactPhone.href = 'tel:+' + PHONE_CONFIG.intl;
+        contactPhone.textContent = PHONE_CONFIG.display.replace(/(\d{2})(\d{2})(\d{2})(\d{2})/g, '$1 $2 $3 $4');
+      }
+
+      // Navbar scroll effect
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile menu
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+        });
+      }
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+        });
+      });
+
+      // Scroll animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('animate-on-scroll');
+        observer.observe(section);
+      });
+    });
+  </script>
+
+  <!-- Modal Rappel Rapide -->
+  <div id="rappel-modal" class="modal" onclick="if(event.target === this) this.style.display='none'">
+    <div class="modal-content">
+      <button class="modal-close" onclick="document.getElementById('rappel-modal').style.display='none'">&times;</button>
+      <h3><i class="fas fa-phone"></i> Rappel Rapide</h3>
+      <p class="modal-subtitle">Rappelez-moi sous 24h (jours ouvrés)</p>
+      <form id="rappel-form">
+        <div class="form-group">
+          <label for="rappel-nom">Nom</label>
+          <input type="text" id="rappel-nom" name="nom" required>
+        </div>
+        <div class="form-group">
+          <label for="rappel-tel">Téléphone *</label>
+          <input type="tel" id="rappel-tel" name="telephone" required placeholder="06 XX XX XX XX">
+        </div>
+        <div class="form-group">
+          <label for="rappel-motif">Motif du rappel</label>
+          <select id="rappel-motif" name="motif">
+            <option value="urgence">Urgence pénale</option>
+            <option value="conseil">Conseil juridique</option>
+            <option value="rdv">Prendre rendez-vous</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Être rappelé</button>
+        <div id="rappel-message" class="form-message"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header id="accueil" class="hero">
+    <div class="hero-content">
+      <h1>Maître Amel BENSACI</h1>
+      <p class="subtitle">Avocate au Barreau de Paris</p>
+      <p class="tagline">Droit pénal & droit du travail - Urgences 24h/24 – 7j/7</p>
+      <div class="hero-buttons">
+        <a href="#rdv" class="btn btn-primary">Prendre Rendez-vous</a>
+        <a href="#presentation" class="btn btn-secondary">En savoir plus</a>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <i class="fas fa-shield-alt"></i>
+          <span>Confidentialité garantie</span>
+        </div>
+        <div class="badge">
+          <i class="fas fa-bolt"></i>
+          <span>Réactivité 24h/24</span>
+        </div>
+        <div class="badge">
+          <i class="fas fa-euro-sign"></i>
+          <span>Tarifs transparents</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Présentation Section -->
+  <section id="presentation" class="section presentation">
+    <div class="container">
+      <h2 class="section-title">Présentation</h2>
+      <p class="section-subtitle">Votre avocate engagée et disponible</p>
+      <div class="presentation-content">
+        <div class="presentation-image">
+          <img src="/images/Photo d'Amel.jpeg" alt="Maître Amel Bensaci - Avocate au Barreau de Paris">
+        </div>
+        <div class="presentation-text">
+          <h3>Maître Amel Bensaci</h3>
+          <p class="lead">
+            Avocate au Barreau de Paris, j'interviens principalement en droit pénal et en droit du travail.
+            J'accorde une attention particulière à l'écoute, à la clarté des échanges et à la réactivité,
+            afin de vous accompagner efficacement, que ce soit dans l'urgence ou dans le cadre d'un suivi juridique.
+          </p>
+          <p>
+            J'interviens en droit pénal (urgences 24h/24 – 7j/7) et en droit du travail (conseil & contentieux).
+            Je vous accompagne avec rigueur, réactivité et pédagogie, sur Paris et partout en France.
+          </p>
+          <div class="specialites">
+            <h4>Domaines d'intervention :</h4>
+            <ul>
+              <li><i class="fas fa-gavel"></i> Droit pénal - Urgences 24h/24 – 7j/7</li>
+              <li><i class="fas fa-briefcase"></i> Droit du travail - Conseil & Contentieux</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honoraires Section -->
+  <section id="honoraires" class="section honoraires">
+    <div class="container">
+      <h2 class="section-title"><span>Honoraires</span> & Tarifs</h2>
+      <p class="section-subtitle">Transparence et clarté sur les coûts de nos services</p>
+
+      <div class="honoraires-content">
+        <div class="honoraires-info">
+          <h3>💰 Comment sont fixés les honoraires ?</h3>
+          <p>Les honoraires sont déterminés selon :</p>
+          <ul>
+            <li><i class="fas fa-check"></i> La complexité de l'affaire</li>
+            <li><i class="fas fa-check"></i> Le temps de travail nécessaire</li>
+            <li><i class="fas fa-check"></i> Les diligences requises (déplacements, recherches...)</li>
+            <li><i class="fas fa-check"></i> La situation du client</li>
+          </ul>
+          <p class="note"><i class="fas fa-info-circle"></i> Une convention d'honoraires écrite est systématiquement proposée.</p>
+        </div>
+
+        <div class="estimateur-wrapper">
+          <h3>📊 Estimateur de fourchette</h3>
+          <form id="estimateur-form">
+            <div class="form-group">
+              <label for="est-type">Type d'affaire *</label>
+              <select id="est-type" name="type" required onchange="updateEstimate()">
+                <option value="">-- Sélectionner --</option>
+                <option value="garde_vue">Garde à vue / Urgence pénale</option>
+                <option value="comparution">Comparution immédiate</option>
+                <option value="correctionnel">Tribunal correctionnel</option>
+                <option value="appel">Cour d'appel</option>
+                <option value="prud_hommes">Conseil de prud'hommes</option>
+                <option value="rupture">Rupture conventionnelle / Licenciement</option>
+                <option value="harcèlement">Harcèlement moral / sexuel</option>
+                <option value="conseil">Conseil juridique (heure)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="est-urgence">Urgence ?</label>
+              <select id="est-urgence" name="urgence" onchange="updateEstimate()">
+                <option value="non">Non</option>
+                <option value="oui">Oui (24h/24)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="est-deplacement">Déplacement nécessaire ?</label>
+              <select id="est-deplacement" name="deplacement" onchange="updateEstimate()">
+                <option value="non">Non</option>
+                <option value="oui">Oui (Paris + IDF)</option>
+                <option value="province">Province</option>
+              </select>
+            </div>
+            <div class="estimate-result" id="estimate-result">
+              <p class="estimate-text">Sélectionnez une option pour voir l'estimation</p>
+            </div>
+          </form>
+          <p class="estimate-disclaimer"><small>Cette estimation est indicative. Un devis précis sera établi après analyse de votre situation.</small></p>
+        </div>
+
+        <!-- Paiement en ligne -->
+        <div class="payment-wrapper">
+          <h3>💳 Paiement en ligne sécurisé</h3>
+          <p class="payment-subtitle">Réglez vos honoraires en toute sécurité via Stripe</p>
+          <form id="payment-form" class="payment-form">
+            <div class="form-group">
+              <label for="pay-amount">Montant à payer (€) *</label>
+              <input type="number" id="pay-amount" name="amount" min="1" step="0.01" required placeholder="Ex: 150">
+            </div>
+            <div class="form-group">
+              <label for="pay-title">Motif du paiement</label>
+              <input type="text" id="pay-title" name="title" placeholder="Ex: Honoraires - Consultation">
+            </div>
+            <div class="form-group">
+              <label for="pay-email">Votre email</label>
+              <input type="email" id="pay-email" name="email" placeholder="votre@email.com">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-credit-card"></i> Payer maintenant
+            </button>
+            <div id="payment-message" class="form-message"></div>
+          </form>
+          <div class="payment-security">
+            <p><i class="fas fa-lock"></i> Paiement 100% sécurisé par Stripe</p>
+            <p><i class="fas fa-shield-alt"></i> Vos données bancaires sont protégées</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Success Page (hidden by default) -->
+  <section id="payment-success" class="section payment-success" style="display: none;">
+    <div class="container">
+      <div class="payment-result">
+        <i class="fas fa-check-circle"></i>
+        <h2>Paiement réussi !</h2>
+        <p>Merci pour votre paiement. Un justificatif vous a été envoyé par email.</p>
+        <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Cancel Page (hidden by default) -->
+  <section id="payment-cancel" class="section payment-cancel" style="display: none;">
+    <div class="container">
+      <div class="payment-result">
+        <i class="fas fa-times-circle"></i>
+        <h2>Paiement annulé</h2>
+        <p>Le paiement a été annulé. Vous pouvez réessayer quand vous le souhaitez.</p>
+        <a href="/#honoraires" class="btn btn-primary">Retour au paiement</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="section faq">
+    <div class="container">
+      <h2 class="section-title">Questions <span>Fréquentes</span></h2>
+      <p class="section-subtitle">Les réponses aux questions les plus posées</p>
+
+      <div class="faq-container">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>🚨 Que faire en cas de garde à vue ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p><strong>Ne répondez à aucune question sans la présence de votre avocat.</strong> Vous avez droit :</p>
+            <ul>
+              <li>À un avocat dès le début de la garde à vue (même la nuit)</li>
+              <li>À un examen médical</li>
+              <li>De prévenir un proche</li>
+            </ul>
+            <p>Contactez immédiatement le cabinet pour une intervention en urgence.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>⚖️ Quels sont les délais pour un licenciement abusif ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Le délai de prescription aux prud'hommes est de <strong>12 mois</strong> à compter de la notification du licenciement.</p>
+            <p>Il est recommandé d'agir rapidement pour :</p>
+            <ul>
+              <li>Préserver les preuves</li>
+              <li>Tenter une conciliation</li>
+              <li>Préparer au mieux votre dossier</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>💶 Puis-je bénéficier de l'aide juridictionnelle ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>L'aide juridictionnelle permet une prise en charge totale ou partielle des frais d'avocat par l'État.</p>
+            <p><strong>Conditions de ressources (2026) :</strong></p>
+            <ul>
+              <li>Aide totale : revenus ≤ 1 281 € / mois</li>
+              <li>Aide partielle : revenus entre 1 281 € et 1 926 € / mois</li>
+            </ul>
+            <p>La demande se fait via un formulaire Cerfa disponible au tribunal ou en ligne.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>📞 Comment se déroule une première consultation ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p><strong>La première consultation (environ 1h) permet de :</strong></p>
+            <ul>
+              <li>Exposer votre situation en toute confidentialité</li>
+              <li>Analyser les aspects juridiques de votre affaire</li>
+              <li>Évaluer les chances de succès</li>
+              <li>Vous proposer une stratégie de défense</li>
+              <li>Vous remettre une convention d'honoraires</li>
+            </ul>
+            <p>Elle peut se faire en cabinet, par téléphone ou visioconférence.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>🏠 Intervenez-vous uniquement à Paris ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Non. Bien que basée à Paris, Maître Bensaci intervient :</p>
+            <ul>
+              <li>Dans tous les tribunaux de Paris et d'Île-de-France</li>
+              <li>Partout en France (déplacements possibles)</li>
+              <li>En visioconférence pour les consultations à distance</li>
+            </ul>
+            <p>Les frais de déplacement sont inclus dans la convention d'honoraires.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages Section -->
+  <section id="temoignages" class="section temoignages">
+    <div class="container">
+      <h2 class="section-title">Témoignages</h2>
+      <p class="section-subtitle">Ce que disent nos clients de leur expérience</p>
+
+      <div class="temoignages-grid">
+        <div class="temoignage-card">
+          <div class="stars">★★★★★</div>
+          <p class="temoignage-text">"Maître Bensaci m'a accompagné lors d'une garde à vue. Sa réactivité et son professionnalisme ont été déterminants. Je la recommande vivement."</p>
+          <p class="temoignage-author">— M.D., Paris 15ème</p>
+          <span class="temoignage-category">Droit pénal</span>
+        </div>
+
+        <div class="temoignage-card">
+          <div class="stars">★★★★★</div>
+          <p class="temoignage-text">"Licenciée abusivement, Maître Bensaci a obtenu aux prud'hommes une indemnisation bien supérieure à ce que j'espérais. Une avocate exceptionnelle."</p>
+          <p class="temoignage-author">— S.L., Boulogne-Billancourt</p>
+          <span class="temoignage-category">Droit du travail</span>
+        </div>
+
+        <div class="temoignage-card">
+          <div class="stars">★★★★★</div>
+          <p class="temoignage-text">"Disponible, à l'écoute et très compétente. Maître Bensaci m'a conseillé sur un harcèlement moral au travail. Grâce à elle, j'ai pu faire valoir mes droits."</p>
+          <p class="temoignage-author">— A.K., Saint-Denis</p>
+          <span class="temoignage-category">Harcèlement moral</span>
+        </div>
+      </div>
+
+      <p class="temoignages-note"><small>Les témoignages sont anonymisés pour protéger la confidentialité de nos clients.</small></p>
+    </div>
+  </section>
+
+  <!-- Rendez-vous Section -->
+  <section id="rdv" class="section rendezvous">
+    <div class="container">
+      <h2 class="section-title">Prendre <span>Rendez-vous</span></h2>
+      <p class="section-subtitle">Réservez votre consultation en ligne</p>
+
+      <div class="rdv-container">
+        <div class="rdv-form-wrapper">
+          <h3>Formulaire de demande</h3>
+          <form id="rdv-form" class="rdv-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nom">Nom *</label>
+                <input type="text" id="nom" name="nom" required>
+              </div>
+              <div class="form-group">
+                <label for="prenom">Prénom *</label>
+                <input type="text" id="prenom" name="prenom" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telephone">Téléphone *</label>
+                <input type="tel" id="telephone" name="telephone" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date_rdv">Date souhaitée</label>
+                <input type="date" id="date_rdv" name="date_rdv">
+              </div>
+              <div class="form-group">
+                <label for="heure_rdv">Heure souhaitée</label>
+                <input type="time" id="heure_rdv" name="heure_rdv">
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="message">Message (optionnel)</label>
+              <textarea id="message" name="message" rows="4" placeholder="Décrivez brièvement votre situation..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Envoyer la demande</button>
+            <div id="form-message" class="form-message"></div>
+          </form>
+        </div>
+
+        <div class="calendly-wrapper">
+          <h3><i class="fas fa-calendar-check"></i> Calendrier des disponibilites</h3>
+          <p class="calendly-intro">
+            Choisissez directement un creneau de consultation en ligne. Si le calendrier ne s'affiche pas, vous pouvez toujours utiliser le formulaire.
+          </p>
+          <div id="calendly-widget" class="calendly-widget is-loading">
+            <div class="calendly-loading">
+              <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+              <span>Chargement du calendrier...</span>
+            </div>
+            <iframe
+              id="calendly-iframe"
+              class="calendly-iframe"
+              title="Calendrier de reservation Calendly"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              hidden
+            ></iframe>
+          </div>
+          <div id="calendly-fallback" class="calendly-fallback" hidden>
+            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+            <strong>Reservation en ligne indisponible pour le moment</strong>
+            <p id="calendly-status">Le calendrier ne peut pas etre affiche actuellement.</p>
+            <a id="calendly-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary" hidden>Ouvrir Calendly</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">Joignez Maître Bensaci pour vos urgences et consultations</p>
+
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Cabinet Digital</h4>
+              <p>Paris et Île-de-France</p>
+              <p class="small">Déplacements possibles partout en France</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Urgences 24h/24</h4>
+              <p><a href="tel:+33600000000">06 XX XX XX XX</a></p>
+              <p class="small">À modifier avec le vrai numéro</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:contact@avocat-bensaci.fr">contact@avocat-bensaci.fr</a></p>
+              <p class="small">À modifier avec le vrai email</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h4>Disponibilité</h4>
+              <p><strong>24h/24 – 7j/7</strong></p>
+              <p class="small">Droit pénal - Garde à vue, comparutions...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <h4>Suivez Maître Bensaci</h4>
+          <div class="social-icons">
+            <a href="https://www.tiktok.com/@avocatbensaci" target="_blank" rel="noopener" class="social-icon tiktok" title="TikTok">
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://www.snapchat.com/@maitrebensaci" target="_blank" rel="noopener" class="social-icon snapchat" title="Snapchat">
+              <i class="fab fa-snapchat"></i>
+            </a>
+            <a href="https://www.instagram.com/avocat_amelbensaci/" target="_blank" rel="noopener" class="social-icon instagram" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Maître Amel Bensaci - Avocate au Barreau de Paris</p>
+      <p class="legal">
+        <a href="#">Mentions légales</a> |
+        <a href="#">Politique de confidentialité</a> |
+        <a href="#">CGV</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // --- Estimateur d'honoraires ---
+    function updateEstimate() {
+      const type = document.getElementById('est-type')?.value;
+      const urgence = document.getElementById('est-urgence')?.value;
+      const deplacement = document.getElementById('est-deplacement')?.value;
+      const resultDiv = document.getElementById('estimate-result');
+
+      if (!type) {
+        resultDiv.innerHTML = '<p class="estimate-text">Sélectionnez une option pour voir l\'estimation</p>';
+        return;
+      }
+
+      const estimates = {
+        'garde_vue': { min: 800, max: 1500 },
+        'comparution': { min: 1500, max: 3000 },
+        'correctionnel': { min: 2000, max: 5000 },
+        'appel': { min: 3000, max: 8000 },
+        'prud_hommes': { min: 1500, max: 4000 },
+        'rupture': { min: 800, max: 2500 },
+        'harcèlement': { min: 1200, max: 3500 },
+        'conseil': { min: 150, max: 300 }
+      };
+
+      let { min, max } = estimates[type] || { min: 500, max: 2000 };
+
+      if (urgence === 'oui') {
+        min *= 1.3;
+        max *= 1.3;
+      }
+
+      if (deplacement === 'oui') {
+        min += 100;
+        max += 200;
+      } else if (deplacement === 'province') {
+        min += 300;
+        max += 500;
+      }
+
+      resultDiv.innerHTML = `
+        <p class="estimate-text">Fourchette estimée :</p>
+        <p class="estimate-amount">${Math.round(min)} € - ${Math.round(max)} €</p>
+        <p style="font-size: 0.875rem; opacity: 0.8; margin-top: 0.5rem;">HT (honoraires de base)</p>
+      `;
+    }
+
+    // --- FAQ Toggle ---
+    function toggleFaq(button) {
+      const answer = button.nextElementSibling;
+      const isOpen = answer.classList.contains('open');
+
+      document.querySelectorAll('.faq-answer').forEach(a => {
+        a.classList.remove('open');
+        a.style.maxHeight = '0';
+      });
+      document.querySelectorAll('.faq-question').forEach(q => {
+        q.classList.remove('active');
+      });
+
+      if (!isOpen) {
+        answer.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        button.classList.add('active');
+      }
+    }
+
+    // --- Rendez-vous Form Handler ---
+    document.addEventListener('DOMContentLoaded', function() {
+      const rdvForm = document.getElementById('rdv-form');
+      const formMessage = document.getElementById('form-message');
+
+      if (rdvForm) {
+        rdvForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+
+          const formData = new FormData(rdvForm);
+          const data = Object.fromEntries(formData);
+
+          if (data.date_rdv) {
+            const selectedDate = new Date(data.date_rdv);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (selectedDate < today) {
+              showFormMessage(formMessage, 'La date ne peut pas être dans le passé.', 'error');
+              return;
+            }
+          }
+
+          const submitBtn = rdvForm.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Envoi en cours...';
+
+          try {
+            const response = await fetch('/api/appointments', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+              showFormMessage(formMessage, 'Votre demande de rendez-vous a été envoyée avec succès. Nous vous contacterons bientôt.', 'success');
+              rdvForm.reset();
+            } else {
+              const errorMsg = result.errors ? result.errors.map(e => e.msg).join(', ') : 'Une erreur est survenue';
+              showFormMessage(formMessage, errorMsg, 'error');
+            }
+          } catch (error) {
+            console.error('Erreur:', error);
+            showFormMessage(formMessage, 'Erreur de connexion. Veuillez réessayer.', 'error');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        });
+      }
+
+      // --- Rappel Form Handler ---
+      const rappelForm = document.getElementById('rappel-form');
+      const rappelMessage = document.getElementById('rappel-message');
+
+      if (rappelForm) {
+        rappelForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+
+          const formData = new FormData(rappelForm);
+          const data = Object.fromEntries(formData);
+
+          const submitBtn = rappelForm.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Envoi en cours...';
+
+          try {
+            const response = await fetch('/api/callbacks', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+              showFormMessage(rappelMessage, 'Demande enregistrée. Nous vous rappellerons sous 24h.', 'success');
+              rappelForm.reset();
+              setTimeout(() => {
+                document.getElementById('rappel-modal').style.display = 'none';
+              }, 2000);
+            } else {
+              showFormMessage(rappelMessage, result.error || 'Une erreur est survenue', 'error');
+            }
+          } catch (error) {
+            console.error('Erreur:', error);
+            showFormMessage(rappelMessage, 'Erreur de connexion. Veuillez réessayer.', 'error');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        });
+      }
+
+      // --- Set minimum date for appointment form ---
+      const dateInput = document.getElementById('date_rdv');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+
+      initCalendlyEmbed();
+    });
+
+    function showFormMessage(element, message, type) {
+      element.textContent = message;
+      element.className = 'form-message ' + type;
+      element.style.display = 'block';
+
+      if (type === 'success') {
+        setTimeout(() => {
+          element.style.display = 'none';
+        }, 5000);
+      }
+    }
+
+    async function initCalendlyEmbed() {
+      const widget = document.getElementById('calendly-widget');
+      const iframe = document.getElementById('calendly-iframe');
+      const fallback = document.getElementById('calendly-fallback');
+      const fallbackLink = document.getElementById('calendly-link');
+      const status = document.getElementById('calendly-status');
+
+      if (!widget || !iframe || !fallback || !status) {
+        return;
+      }
+
+      const showFallback = (message, url = '') => {
+        widget.hidden = true;
+        iframe.hidden = true;
+        iframe.removeAttribute('src');
+        widget.classList.remove('is-loading');
+        fallback.hidden = false;
+        status.textContent = message;
+
+        if (url) {
+          fallbackLink.href = url;
+          fallbackLink.hidden = false;
+        } else {
+          fallbackLink.hidden = true;
+          fallbackLink.removeAttribute('href');
+        }
+      };
+
+      try {
+        const response = await fetch('/api/public-config');
+
+        if (!response.ok) {
+          throw new Error('Config loading failed');
+        }
+
+        const config = await response.json();
+        const calendlyUrl = (config.calendlyUrl || '').trim();
+
+        if (!calendlyUrl) {
+          showFallback('Le calendrier sera disponible tres bientot. Utilisez le formulaire pour nous transmettre votre demande.');
+          return;
+        }
+
+        widget.hidden = false;
+        widget.classList.add('is-loading');
+        fallback.hidden = true;
+        iframe.onload = () => {
+          widget.classList.remove('is-loading');
+        };
+        iframe.src = calendlyUrl;
+        iframe.hidden = false;
+      } catch (error) {
+        console.error('Erreur Calendly:', error);
+        showFallback('Le calendrier ne peut pas etre affiche pour le moment. Veuillez utiliser le formulaire de demande.');
+      }
+    }
+
+  </script>
+</body>
+</html>

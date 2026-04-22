@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration - Rendez-vous</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="logo">
+        <i class="fas fa-balance-scale"></i>
+        <span>Administration</span>
+      </a>
+      <a href="/" class="btn btn-secondary">Retour au site</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <div class="container">
+      <h1 class="admin-title">Tableau de Bord</h1>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="rdv">📅 Rendez-vous</button>
+        <button class="tab-btn" data-tab="rappels">📞 Rappels</button>
+        <button class="tab-btn" data-tab="sms">📱 SMS</button>
+        <button class="tab-btn" data-tab="blog">📝 Blog</button>
+      </div>
+
+      <!-- Rendez-vous Tab -->
+      <div class="tab-content active" id="tab-rdv">
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon en-attente">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="stat-en-attente">0</span>
+              <span class="stat-label">En attente</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon confirmes">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="stat-confirmes">0</span>
+              <span class="stat-label">Confirmés</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon annules">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="stat-annules">0</span>
+              <span class="stat-label">Annulés</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon total">
+              <i class="fas fa-calendar"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="stat-total">0</span>
+              <span class="stat-label">Total</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="en_attente">En attente</button>
+          <button class="filter-btn" data-filter="confirme">Confirmés</button>
+          <button class="filter-btn" data-filter="annule">Annulés</button>
+        </div>
+
+        <!-- Appointments Table -->
+        <div class="table-wrapper">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Date création</th>
+                <th>Nom</th>
+                <th>Téléphone</th>
+                <th>Email</th>
+                <th>Date RDV</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointments-body">
+              <tr>
+                <td colspan="7" class="loading">Chargement...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Rappels Tab -->
+      <div class="tab-content" id="tab-rappels">
+        <h2 class="section-title">Rappels Rapides</h2>
+
+        <!-- Callback Stats -->
+        <div class="stats-grid" style="margin-bottom: 2rem;">
+          <div class="stat-card">
+            <div class="stat-icon en-attente">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="callback-en-attente">0</span>
+              <span class="stat-label">À rappeler</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon confirmes">
+              <i class="fas fa-phone-volume"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="callback-rappeles">0</span>
+              <span class="stat-label">Rappelés</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon total">
+              <i class="fas fa-inbox"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="callback-total">0</span>
+              <span class="stat-label">Total</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Callbacks Table -->
+        <div class="table-wrapper">
+          <table class="callbacks-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Nom</th>
+                <th>Téléphone</th>
+                <th>Motif</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="callbacks-body">
+              <tr>
+                <td colspan="6" class="loading">Chargement...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SMS Tab -->
+      <div class="tab-content" id="tab-sms">
+        <h2 class="section-title">Notifications SMS</h2>
+        <p class="section-subtitle">Envoyez des SMS automatiques pour les rendez-vous et rappels</p>
+
+        <div class="sms-wrapper">
+          <div class="sms-config-card">
+            <h3><i class="fas fa-cog"></i> Configuration SMS</h3>
+            <div class="sms-status" id="sms-status">
+              <span class="status-indicator"></span>
+              <span class="status-text">Twilio non configuré (mode simulation)</span>
+            </div>
+            <p class="sms-info">Pour activer les SMS, configurez Twilio dans votre fichier <code>.env</code></p>
+          </div>
+
+          <div class="sms-form-card">
+            <h3><i class="fas fa-paper-plane"></i> Envoyer un SMS</h3>
+            <form id="sms-form" class="sms-form">
+              <div class="form-group">
+                <label for="sms-phone">Numéro de téléphone *</label>
+                <input type="tel" id="sms-phone" name="phone" required placeholder="+336XXXXXXXX">
+              </div>
+              <div class="form-group">
+                <label for="sms-message">Message *</label>
+                <textarea id="sms-message" name="message" rows="4" required placeholder="Votre message..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="sms-type">Type de message</label>
+                <select id="sms-type" name="type">
+                  <option value="general">Général</option>
+                  <option value="reminder">Rappel de rendez-vous</option>
+                  <option value="confirmation">Confirmation</option>
+                  <option value="urgent">Urgence</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Envoyer le SMS
+              </button>
+            </form>
+            <div id="sms-result" class="form-message"></div>
+          </div>
+
+          <div class="sms-templates-card">
+            <h3><i class="fas fa-file-template"></i> Modèles de SMS</h3>
+            <div class="sms-templates">
+              <button class="template-btn" onclick="insertSmsTemplate('rdv')">
+                📅 Rappel RDV
+              </button>
+              <button class="template-btn" onclick="insertSmsTemplate('confirmation')">
+                ✅ Confirmation
+              </button>
+              <button class="template-btn" onclick="insertSmsTemplate('urgence')">
+                🚨 Urgence
+              </button>
+              <button class="template-btn" onclick="insertSmsTemplate('rappel')">
+                📞 Demande de rappel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Tab -->
+      <div class="tab-content" id="tab-blog">
+        <h2 class="section-title">Gestion du Blog</h2>
+        <p class="section-subtitle">Consultez les statistiques et gérez les articles</p>
+
+        <div class="blog-stats-grid">
+          <div class="blog-stat-card">
+            <div class="blog-stat-icon">
+              <i class="fas fa-newspaper"></i>
+            </div>
+            <div class="blog-stat-info">
+              <span class="blog-stat-number" id="blog-total">0</span>
+              <span class="blog-stat-label">Articles publiés</span>
+            </div>
+          </div>
+          <div class="blog-stat-card">
+            <div class="blog-stat-icon">
+              <i class="fas fa-gavel"></i>
+            </div>
+            <div class="blog-stat-info">
+              <span class="blog-stat-number" id="blog-penal">0</span>
+              <span class="blog-stat-label">Droit pénal</span>
+            </div>
+          </div>
+          <div class="blog-stat-card">
+            <div class="blog-stat-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="blog-stat-info">
+              <span class="blog-stat-number" id="blog-travail">0</span>
+              <span class="blog-stat-label">Droit du travail</span>
+            </div>
+          </div>
+          <div class="blog-stat-card">
+            <div class="blog-stat-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <div class="blog-stat-info">
+              <span class="blog-stat-number" id="blog-views">0</span>
+              <span class="blog-stat-label">Vues totales</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-list-wrapper">
+          <h3><i class="fas fa-list"></i> Liste des articles</h3>
+          <div id="blog-list" class="blog-list">
+            <p class="loading">Chargement des articles...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal for viewing appointment details -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close">&times;</span>
+      <h2>Détails du rendez-vous</h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

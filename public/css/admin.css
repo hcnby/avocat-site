@@ -1,0 +1,379 @@
+/* =============================================
+   Admin Styles - Cabinet Avocat
+   ============================================= */
+
+.admin-main {
+  margin-top: 80px;
+  padding: 2rem 0;
+  min-height: calc(100vh - 80px);
+  background: var(--light-bg);
+}
+
+.admin-title {
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+/* --- Stats Grid --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+.stat-icon.en-attente {
+  background: #f39c12;
+}
+
+.stat-icon.confirmes {
+  background: #27ae60;
+}
+
+.stat-icon.annules {
+  background: #e74c3c;
+}
+
+.stat-icon.total {
+  background: var(--primary-color);
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* --- Filters --- */
+.filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--border-color);
+  background: var(--white);
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--secondary-color);
+}
+
+.filter-btn.active {
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  border-color: var(--secondary-color);
+}
+
+/* --- Table --- */
+.table-wrapper {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.appointments-table th,
+.appointments-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.appointments-table th {
+  background: var(--light-bg);
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.appointments-table tr:hover {
+  background: #f8f9fa;
+}
+
+.appointments-table .loading {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* --- Status Badge --- */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.status-en_attente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-confirme {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-annule {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* --- Action Buttons --- */
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.action-btn.view {
+  background: #3498db;
+  color: var(--white);
+}
+
+.action-btn.confirm {
+  background: #27ae60;
+  color: var(--white);
+}
+
+.action-btn.cancel {
+  background: #e74c3c;
+  color: var(--white);
+}
+
+.action-btn.delete {
+  background: #c0392b;
+  color: var(--white);
+}
+
+.action-btn:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+/* --- Modal --- */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-close:hover {
+  color: var(--primary-color);
+}
+
+#modal-body {
+  margin-top: 1rem;
+}
+
+#modal-body p {
+  margin-bottom: 0.75rem;
+}
+
+#modal-body strong {
+  color: var(--primary-color);
+}
+
+/* --- Tabs --- */
+.admin-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  padding: 1rem 2rem;
+  background: var(--white);
+  border: 2px solid var(--border-color);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  margin-bottom: -2px;
+}
+
+.tab-btn:hover {
+  background: var(--light-bg);
+}
+
+.tab-btn.active {
+  background: var(--light-bg);
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* --- Callbacks Table --- */
+.callbacks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.callbacks-table th,
+.callbacks-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.callbacks-table th {
+  background: var(--light-bg);
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.callbacks-table tr:hover {
+  background: #f8f9fa;
+}
+
+.callbacks-table .loading {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* --- Call Button --- */
+.action-btn.call {
+  background: #3498db;
+  color: var(--white);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn.call:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-tabs {
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filter-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .appointments-table th,
+  .appointments-table td,
+  .callbacks-table th,
+  .callbacks-table td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+}
